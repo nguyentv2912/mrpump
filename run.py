@@ -21,6 +21,9 @@ if "--skip-fetch" not in a:
     if not os.path.exists(os.path.join(fetch.ddir(date), "trending.json")):
         print(f"CẢNH BÁO: chưa có bản quét lúc {S['a']} cho phiên này -> quét bây giờ (có thiên lệch chọn mẫu)")
         fetch.scan(date)
+    elif not os.path.exists(os.path.join(fetch.ddir(date), "tokens.json")):
+        print("CẢNH BÁO: bản quét trước bị đứt giữa chừng (có trending.json, thiếu tokens.json) -> làm lại rug-check")
+        fetch.rugcheck(date)
     fetch.candles(date)
 res = sim.run(date, start)
 v = render.video(date)

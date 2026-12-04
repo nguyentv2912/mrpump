@@ -1,6 +1,7 @@
 """MR PUMP — thu dữ liệu on-chain thật (GeckoTerminal public API, Solana).
 
   python3 fetch.py scan    [--date YYYY-MM-DD]   # chụp token trending + rug-check (chạy lúc ~23:00 ICT)
+  python3 fetch.py rugcheck [--date YYYY-MM-DD]  # chỉ làm lại rug-check từ trending.json đã có
   python3 fetch.py candles [--date YYYY-MM-DD]   # nến 5 phút của đêm 23:00→07:00 ICT (chạy sau 07:00)
 
 --date là ngày bắt đầu đêm (giờ Việt Nam). Mặc định: đêm gần nhất đã kết thúc.
@@ -80,6 +81,14 @@ def ddir(date):
     return p
 
 
+def dump(obj, path, **kw):
+    """Atomic JSON write: never leaves a half-written file behind."""
+    tmp = path + ".tmp"
+    with open(tmp, "w") as fh:
+        json.dump(obj, fh, **kw)
+    os.replace(tmp, path)
+
+
 def f(x, default=0.0):
     try:
         return float(x)
@@ -114,13 +123,29 @@ def scan(date, pages=3):
             seen.add(p["token"]); uniq.append(p)
     snap = {"captured_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
             "source": "GeckoTerminal trending_pools (solana, 24h)", "pools": uniq}
-    json.dump(snap, open(os.path.join(ddir(date), "trending.json"), "w"), indent=1)
+    dump(snap, os.path.join(ddir(date), "trending.json"), indent=1)
+    print(f"scan {date}: {len(uniq)} pool trending")
+    rugcheck(date)
 
-    tokens = {}
-    for p in uniq:
+
+def rugcheck(date):
+    """Rug-check every eligible token of the saved trending snapshot -> tokens.json.
+
+    Separate from scan() so a network error mid-way no longer leaves trending.json without
+    tokens.json (the cause of job #186). One failing token is skipped, not fatal. Re-running
+    reuses the ORIGINAL pre-session snapshot, so there is no selection bias.
+    """
+    snap = json.load(open(os.path.join(ddir(date), "trending.json")))
+    tokens, failed = {}, 0
+    for p in snap["pools"]:
         if p["quote"] not in ("SOL", "WSOL", "USDC", "USDT") or p["liq"] < 20_000:
             continue                                   # không cần rug-check thêm
-        d = get(f"/networks/solana/tokens/{p['token']}/info")
+        try:
+            d = get(f"/networks/solana/tokens/{p['token']}/info")
+        except Exception as e:                         # lỗi mạng/5xx sau 4 lần thử: bỏ token này
+            failed += 1
+            print(f"  rug-check bỏ qua {p.get('symbol')} ({e.__class__.__name__})")
+            continue
         if not d:
             continue
         a = d["data"]["attributes"]
@@ -132,14 +157,19 @@ def scan(date, pages=3):
             "freeze": a.get("freeze_authority"), "honeypot": a.get("is_honeypot"),
             "dev_pct": f(a.get("developer_holding_percentage")), "categories": a.get("categories", []),
         }
-    json.dump(tokens, open(os.path.join(ddir(date), "tokens.json"), "w"), indent=1)
-    print(f"scan {date}: {len(uniq)} pool trending, rug-check {len(tokens)} token")
+    dump(tokens, os.path.join(ddir(date), "tokens.json"), indent=1)
+    print(f"rug-check {date}: {len(tokens)} token" + (f", {failed} lỗi mạng bị bỏ qua" if failed else ""))
+    return tokens
 
 
 def candles(date):
     start, end = night_window(date)
     snap = json.load(open(os.path.join(ddir(date), "trending.json")))
-    tokens = json.load(open(os.path.join(ddir(date), "tokens.json")))
+    tp = os.path.join(ddir(date), "tokens.json")
+    if not os.path.exists(tp):                         # quét trước bị đứt giữa chừng -> tự phục hồi
+        print(f"CẢNH BÁO: thiếu tokens.json cho {date} -> chạy lại rug-check từ trending.json đã chụp")
+        rugcheck(date)
+    tokens = json.load(open(tp))
     out = {"from": start.isoformat(), "to": end.isoformat(), "tf": "5m", "pools": {}}
     s0, e0 = int(start.timestamp()), int(end.timestamp())
     for p in snap["pools"]:
@@ -151,7 +181,7 @@ def candles(date):
         rows = sorted(r for r in d["data"]["attributes"]["ohlcv_list"] if s0 - 3600 <= r[0] < e0)
         if len(rows) >= 30:
             out["pools"][p["pool"]] = rows
-    json.dump(out, open(os.path.join(ddir(date), "candles.json"), "w"))
+    dump(out, os.path.join(ddir(date), "candles.json"))
     print(f"candles {date}: {len(out['pools'])} pool có nến đêm {start:%d/%m %H:%M}→{end:%H:%M} ICT")
 
 
@@ -167,5 +197,7 @@ if __name__ == "__main__":
         date = tonight()
     if cmd in ("scan", "all"):
         scan(date)
+    if cmd == "rugcheck":
+        rugcheck(date)
     if cmd in ("candles", "all"):
         candles(date)
