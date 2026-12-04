@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gửi địa chỉ ví công khai · mrpumpsolana</title>
+<meta name="description" content="Gửi địa chỉ ví Solana công khai cho dự án MR PUMP. Không nhập seed phrase hay private key.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#07090d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307090d'/%3E%3Cpath d='M32 12 48 34H38v18H26V34H16z' fill='%23f5c518'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<style>
+.formcard{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px;max-width:640px}
+label{display:block;font-weight:600;margin:0 0 8px}
+input[type=text]{width:100%;background:#05070a;border:1px solid var(--line);border-radius:10px;padding:13px 14px;color:var(--text);font:15px var(--mono)}
+input[type=text]:focus{outline:2px solid var(--gold);outline-offset:1px;border-color:transparent}
+.check{display:flex;gap:10px;align-items:flex-start;margin:18px 0;color:var(--mute);font-size:14.5px}
+.check input{margin-top:5px;accent-color:var(--gold);width:16px;height:16px;flex:none}
+button.send{background:var(--gold);color:#111;border:0;border-radius:10px;padding:13px 22px;font:700 15px var(--sans);cursor:pointer}
+button.send:disabled{opacity:.5;cursor:not-allowed}
+.msg{margin-top:16px;padding:12px 14px;border-radius:10px;font-size:14.5px;display:none}
+.msg.err{display:block;border:1px solid #5b2430;background:#1c0f13;color:#ffb3bc}
+.msg.ok{display:block;border:1px solid #1f5a3a;background:#0e1c15;color:#9be7bd}
+.msg.info{display:block;border:1px solid var(--line);background:var(--panel2);color:var(--mute)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="./">MR<b>PUMP</b> <span style="color:var(--mute);font-weight:400">/ mrpumpsolana</span></a>
+    <nav>
+      <a href="./#ket-qua">Kết quả</a>
+      <a href="huong-dan.html">Hướng dẫn</a>
+      <a class="cta" href="https://www.instagram.com/mrpumpsolana/" target="_blank" rel="noopener">Instagram</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="wrap" style="padding-top:56px;padding-bottom:64px">
+  <div class="crumb"><a href="./">Trang chủ</a> / <a href="huong-dan.html#tao-vi">Hướng dẫn</a> / Gửi địa chỉ ví</div>
+  <h1 style="font-size:clamp(28px,5vw,42px);max-width:none">Gửi địa chỉ ví công khai</h1>
+  <p class="lead">Sau khi tạo ví theo <a href="huong-dan.html#tao-vi">hướng dẫn</a>, bạn có thể để lại <strong>địa chỉ ví</strong> (thông tin công khai). Việc này không bắt buộc.</p>
+
+  <div class="warn" style="max-width:640px">
+    <strong style="color:var(--text)">Chỉ gửi địa chỉ ví.</strong> Không bao giờ nhập seed phrase (12/24 từ) hay private key. Chúng tôi không bao giờ hỏi những thứ đó, và trang sẽ chặn nếu bạn dán nhầm.
+  </div>
+
+  <form class="formcard" id="f" novalidate autocomplete="off">
+    <label for="addr">Địa chỉ ví Solana</label>
+    <input type="text" id="addr" name="addr" inputmode="text" spellcheck="false" placeholder="Dán địa chỉ ví (32–44 ký tự)" maxlength="200">
+    <div class="hp" aria-hidden="true"><label>Để trống <input type="text" id="website" tabindex="-1" autocomplete="off"></label></div>
+    <label class="check" for="consent" style="font-weight:400">
+      <input type="checkbox" id="consent">
+      <span id="purpose">Tôi đồng ý gửi địa chỉ ví công khai này cho dự án MR PUMP. Dự án chỉ lưu địa chỉ ví và thời điểm gửi, dùng để thống kê người quan tâm và gửi thông báo của dự án. Dự án không yêu cầu chuyển tiền, không giữ khoá của bạn, và bạn có thể nhờ xoá bất kỳ lúc nào qua Instagram @mrpumpsolana.</span>
+    </label>
+    <button class="send" id="btn" type="submit">Gửi địa chỉ ví</button>
+    <div class="msg" id="msg" role="status" aria-live="polite"></div>
+  </form>
+
+  <p class="note" style="max-width:640px;margin-top:18px">Dự án không chuyển tiền, không thu phí và không yêu cầu bạn kết nối ví hay ký giao dịch. Ai nhân danh MR PUMP để xin tiền hoặc seed phrase đều là lừa đảo. Paper trade không phải lời khuyên tài chính.</p>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong style="color:var(--text)">mrpumpsolana</strong> · <a href="./">Trang chủ</a> · <a href="huong-dan.html">Hướng dẫn</a> · <a href="https://www.instagram.com/mrpumpsolana/" target="_blank" rel="noopener">Instagram @mrpumpsolana</a></p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // Dán URL Web App của Google Apps Script vào đây (xem tools/wallet_collector.gs).
+  // Để trống thì form chưa lưu được gì và sẽ báo rõ cho khách.
+  var ENDPOINT = "";
+
+  var $ = function(id){return document.getElementById(id)};
+  var msg = $("msg"), btn = $("btn");
+  var B58 = /^[1-9A-HJ-NP-Za-km-z]+$/;
+
+  function show(kind, text){ msg.className = "msg " + kind; msg.textContent = text; }
+
+  function check(raw){
+    var v = (raw||"").trim();
+    if(!v) return {err:"Bạn chưa nhập địa chỉ ví."};
+    // Cụm từ khôi phục: nhiều từ cách nhau bằng khoảng trắng
+    if(/\s/.test(v) && v.split(/\s+/).length >= 6)
+      return {err:"Đây có vẻ là seed phrase. KHÔNG gửi nó cho ai. Hãy xoá ngay và chỉ dán địa chỉ ví công khai (32–44 ký tự).", wipe:true};
+    // Private key base58 dài ~64–90 ký tự, hoặc dạng mảng/hex
+    if(/^\[?\s*\d+(\s*,\s*\d+){31,}\s*\]?$/.test(v) || /^(0x)?[0-9a-fA-F]{64}$/.test(v) || (B58.test(v) && v.length >= 50))
+      return {err:"Đây có vẻ là private key. KHÔNG gửi nó cho ai. Hãy xoá ngay và chỉ dán địa chỉ ví công khai (32–44 ký tự).", wipe:true};
+    if(/\s/.test(v)) return {err:"Địa chỉ ví không chứa khoảng trắng."};
+    if(!B58.test(v) || v.length < 32 || v.length > 44)
+      return {err:"Địa chỉ ví Solana gồm 32–44 ký tự chữ và số (không có 0, O, I, l)."};
+    return {ok:v};
+  }
+
+  $("f").addEventListener("submit", function(e){
+    e.preventDefault();
+    if($("website").value) return; // bot
+    var r = check($("addr").value);
+    if(r.err){ show("err", r.err); if(r.wipe) $("addr").value=""; return; }
+    if(!$("consent").checked){ show("err","Bạn cần tick đồng ý trước khi gửi."); return; }
+    if(!ENDPOINT){ show("info","Biểu mẫu chưa được kích hoạt nên địa chỉ của bạn CHƯA được lưu. Vui lòng quay lại sau."); return; }
+    btn.disabled = true; show("info","Đang gửi…");
+    fetch(ENDPOINT, {method:"POST", mode:"no-cors", headers:{"Content-Type":"text/plain;charset=utf-8"},
+      body: JSON.stringify({address:r.ok, consent:true, page:"gui-dia-chi-vi"})})
+      .then(function(){ show("ok","Đã gửi. Cảm ơn bạn. Địa chỉ này không cho phép ai lấy tiền của bạn."); $("addr").value=""; $("consent").checked=false; })
+      .catch(function(){ show("err","Chưa gửi được. Kiểm tra mạng rồi thử lại."); })
+      .then(function(){ btn.disabled=false; });
+  });
+})();
+</script>
+</body>
+</html>
