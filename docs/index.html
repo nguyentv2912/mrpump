@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mrpumpsolana · MR PUMP Terminal — paper trade meme coin Solana trên dữ liệu thật</title>
+<meta name="description" content="MR PUMP quét token trending Solana, rug-check và giả lập giao dịch trên nến 5 phút thật. Mọi kết quả, kể cả lỗ, đều công khai. Không phải lời khuyên tài chính.">
+<meta property="og:title" content="mrpumpsolana · MR PUMP Terminal">
+<meta property="og:description" content="Paper trade meme coin Solana trên dữ liệu on-chain thật. Kết quả lời hay lỗ đều giữ nguyên.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#07090d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307090d'/%3E%3Cpath d='M32 12 48 34H38v18H26V34H16z' fill='%23f5c518'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#07090d; --panel:#0e131a; --panel2:#121923; --line:#1e2733;
+  --text:#e6edf3; --mute:#8b98a7; --gold:#f5c518; --green:#3ddc84; --red:#ff5c6c;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--gold);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+
+/* top bar */
+.bar{position:sticky;top:0;z-index:10;background:rgba(7,9,13,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;height:56px}
+.brand{font:700 17px var(--mono);letter-spacing:.02em;color:var(--text)}
+.brand b{color:var(--gold)}
+.bar nav{display:flex;gap:22px;font-size:14px}
+.bar nav a{color:var(--mute)}
+.bar nav a:hover{color:var(--text);text-decoration:none}
+@media(max-width:640px){.bar nav a:not(.cta){display:none}}
+.cta{background:var(--gold);color:#111!important;padding:7px 14px;border-radius:8px;font-weight:700}
+.cta:hover{text-decoration:none!important;filter:brightness(1.08)}
+
+/* hero */
+.hero{padding:72px 0 40px;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:-20% -10% auto auto;width:520px;height:520px;background:radial-gradient(circle,rgba(245,197,24,.13),transparent 65%);pointer-events:none}
+.tag{display:inline-flex;gap:8px;align-items:center;font:12px var(--mono);color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:5px 12px;background:var(--panel)}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green)}
+h1{font-size:clamp(34px,6vw,60px);line-height:1.08;margin:20px 0 16px;letter-spacing:-.02em;max-width:16ch}
+h1 em{font-style:normal;color:var(--gold)}
+.lead{font-size:18px;color:var(--mute);max-width:60ch;margin:0 0 28px}
+.lead strong{color:var(--text)}
+.actions{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:12px 20px;border-radius:10px;font-weight:700;border:1px solid var(--line);color:var(--text);background:var(--panel)}
+.btn:hover{text-decoration:none;border-color:#33425a}
+.btn.primary{background:var(--gold);color:#111;border-color:var(--gold)}
+
+/* honesty strip */
+.strip{margin-top:44px;border:1px solid var(--line);border-left:3px solid var(--gold);background:var(--panel);border-radius:10px;padding:16px 18px;font-size:15px;color:var(--mute)}
+.strip strong{color:var(--text)}
+
+/* sections */
+section{padding:56px 0;border-top:1px solid var(--line)}
+h2{font-size:28px;margin:0 0 8px;letter-spacing:-.01em}
+.sub{color:var(--mute);margin:0 0 28px;max-width:65ch}
+.grid{display:grid;gap:14px}
+.g3{grid-template-columns:repeat(3,1fr)} .g2{grid-template-columns:repeat(2,1fr)} .g4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:820px){.g3,.g4{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.g3,.g2,.g4{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px}
+.card h3{margin:0 0 6px;font-size:16px}
+.card p{margin:0;color:var(--mute);font-size:14.5px}
+.num{font:700 12px var(--mono);color:var(--gold);margin-bottom:8px;display:block}
+
+/* stats */
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.stat .k{font:12px var(--mono);color:var(--mute);text-transform:uppercase;letter-spacing:.06em}
+.stat .v{font:700 28px var(--mono);margin-top:4px}
+.pos{color:var(--green)} .neg{color:var(--red)}
+
+/* results table */
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+table{width:100%;border-collapse:collapse;font:14px var(--mono);min-width:680px}
+th,td{padding:12px 14px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--mute);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.05em;background:var(--panel2)}
+tr:last-child td{border-bottom:0}
+.badge{display:inline-block;font:11px var(--mono);padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--mute);margin-left:8px}
+.note{font-size:13.5px;color:var(--mute);margin-top:14px}
+
+/* terminal block */
+.term{background:#05070a;border:1px solid var(--line);border-radius:12px;font:13.5px/1.7 var(--mono);overflow:hidden}
+.term .hd{display:flex;gap:6px;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--panel)}
+.term .hd i{width:10px;height:10px;border-radius:50%;background:#2a3442;display:block}
+.term pre{margin:0;padding:16px 18px;overflow-x:auto;color:#c5d0dc}
+.c-g{color:var(--green)} .c-r{color:var(--red)} .c-y{color:var(--gold)} .c-m{color:var(--mute)}
+
+details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:0 18px;margin-bottom:10px}
+summary{cursor:pointer;padding:16px 0;font-weight:600;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";float:right;color:var(--gold);font:700 18px var(--mono)}
+details[open] summary:after{content:"–"}
+details p{margin:0 0 16px;color:var(--mute)}
+
+footer{border-top:1px solid var(--line);padding:36px 0 56px;color:var(--mute);font-size:13.5px}
+footer p{margin:0 0 10px;max-width:80ch}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="#top">MR<b>PUMP</b> <span style="color:var(--mute);font-weight:400">/ mrpumpsolana</span></a>
+    <nav>
+      <a href="#cach-hoat-dong">Cách hoạt động</a>
+      <a href="#ket-qua">Kết quả</a>
+      <a href="#quy-tac">Quy tắc</a>
+      <a href="#hoi-dap">Hỏi đáp</a>
+      <a class="cta" href="https://www.instagram.com/mrpumpsolana/" target="_blank" rel="noopener">Instagram</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<div class="hero">
+  <div class="wrap">
+    <span class="tag"><span class="dot"></span> paper trade · giá on-chain thật · cập nhật theo từng phiên</span>
+    <h1>Bot quét meme coin Solana, <em>log hết mọi lệnh.</em></h1>
+    <p class="lead">MR PUMP lọc token trending trên Solana, rug-check, rồi <strong>giả lập</strong> giao dịch trên nến 5 phút thật. Phiên lời hay lỗ đều giữ nguyên, kèm lý do từng lệnh, và biến thành video ngắn mỗi ngày.</p>
+    <div class="actions">
+      <a class="btn primary" href="#ket-qua">Xem kết quả từng phiên</a>
+      <a class="btn" href="https://www.instagram.com/mrpumpsolana/" target="_blank" rel="noopener">Xem video trên Instagram</a>
+    </div>
+    <div class="strip"><strong>Đọc kỹ:</strong> đây là <strong>paper trade (giao dịch giả lập)</strong> trên giá thật, đã tính phí và trượt giá. Không phải ví thật, không phải tín hiệu mua bán, không hứa lợi nhuận. Kết quả quá khứ không đảm bảo tương lai. Không phải lời khuyên tài chính.</div>
+  </div>
+</div>
+
+<section id="ket-qua">
+  <div class="wrap">
+    <h2>Kết quả từng phiên</h2>
+    <p class="sub">Mỗi ngày có 2 phiên: đêm 23:00→07:00 và ngày 11:00→19:00 (giờ Việt Nam), vốn giả lập $150. Bảng liệt kê tất cả phiên đã lưu, không bỏ phiên nào.</p>
+    <div class="grid g4" id="stats"></div>
+    <div style="height:18px"></div>
+    <div class="tablewrap">
+      <table>
+        <thead><tr>
+          <th>Phiên</th><th>Vốn đầu</th><th>Vốn cuối</th><th>Lãi/lỗ</th><th>Lệnh (thắng/thua)</th><th>Token qua lọc</th><th>Lệnh tốt nhất</th><th>Lệnh tệ nhất</th>
+        </tr></thead>
+        <tbody id="rows"><tr><td colspan="8" style="text-align:center;color:var(--mute)">Đang tải dữ liệu…</td></tr></tbody>
+      </table>
+    </div>
+    <p class="note" id="srcnote">Dữ liệu: GeckoTerminal public API · Solana · nến 5 phút. Số liệu lấy từ thư mục <code>data/</code> của repo, kiểm lại được từng lệnh.</p>
+  </div>
+</section>
+
+<section id="cach-hoat-dong">
+  <div class="wrap">
+    <h2>Cách hoạt động</h2>
+    <p class="sub">Từ danh sách token đến video, mọi bước đều là code chạy trên dữ liệu công khai, không cần API key.</p>
+    <div class="grid g3">
+      <div class="card"><span class="num">01 · SCANNER</span><h3>Quét token trending</h3><p>Chụp khoảng 60 pool trending Solana (Pump.fun/PumpSwap, Raydium, Meteora) từ GeckoTerminal. Lọc theo thanh khoản, volume 24h, FDV và số trader.</p></div>
+      <div class="card"><span class="num">02 · RUG CHECK</span><h3>Kiểm tra rủi ro</h3><p>Mint và freeze authority, honeypot, tỷ lệ top 10 ví, % dev, số holder, GT score. Token không đạt bị loại và ghi rõ lý do.</p></div>
+      <div class="card"><span class="num">03 · SIGNAL</span><h3>Tín hiệu breakout</h3><p>Nến 5 phút đóng trên đỉnh 30 phút trước, kèm volume gấp 2 lần trở lên mức trung bình 1 giờ thì mới vào lệnh.</p></div>
+      <div class="card"><span class="num">04 · PAPER TRADE</span><h3>Giả lập có phí</h3><p>Size 24–40% vốn, tối đa 2 lệnh mở. Phí + trượt giá 1,5% mỗi chiều. Dừng lỗ 8%, chốt lời 30%, trailing 10%, time stop 30 phút.</p></div>
+      <div class="card"><span class="num">05 · LOG</span><h3>Ghi lý do từng lệnh</h3><p>Mỗi lệnh vào/ra có lý do đi kèm (ví dụ “breakout +4.7% over 30m high · vol 3.5×”, “stop 8% hit”). Phiên lỗ vẫn đăng.</p></div>
+      <div class="card"><span class="num">06 · VIDEO</span><h3>Dựng video 9:16</h3><p>Terminal vẽ bằng code, nhạc và hiệu ứng âm thanh tự tổng hợp, xuất mp4 khoảng 29 giây và đăng lên Instagram mỗi ngày.</p></div>
+    </div>
+
+    <div style="height:22px"></div>
+    <div class="term" aria-label="Ví dụ log">
+      <div class="hd"><i></i><i></i><i></i></div>
+<pre><span class="c-m">// ví dụ log một phiên (paper trade)</span>
+<span class="c-y">SCANNER</span>   58 pool quét · 17 qua lọc · 41 bị loại
+<span class="c-y">RUG CHECK</span> mint/freeze khoá · top10 ≤ 35% · dev ≤ 10% · ≥ 500 holder
+<span class="c-g">ENTER</span>     STONK  size 30%  <span class="c-m">breakout +4.7% over 30m high · vol 3.5×</span>
+<span class="c-r">EXIT</span>      STONK  −$0.82   <span class="c-m">time stop 30m</span>
+<span class="c-r">EXIT</span>      NIO    −$5.63   <span class="c-m">stop 8% hit</span></pre>
+    </div>
+  </div>
+</section>
+
+<section id="quy-tac">
+  <div class="wrap">
+    <h2>Quy tắc cố định</h2>
+    <p class="sub">Tham số không được chỉnh để làm đẹp số của một phiên cụ thể. Phiên lỗ giữ nguyên.</p>
+    <div class="grid g2">
+      <div class="card"><h3>Bộ lọc</h3><p id="r-filter">Thanh khoản ≥ $30k · volume 24h ≥ $200k · FDV ≤ $30M · ≥ 500 trader · top 10 ví ≤ 35% · dev ≤ 10% · GT score ≥ 45 · ≥ 500 holder.</p></div>
+      <div class="card"><h3>Giao dịch</h3><p id="r-trade">Dừng lỗ 8% · chốt lời 30% · trailing 10% khi lãi ≥ 10% · time stop 30 phút · phí + trượt giá 1,5%/chiều · tối đa 2 lệnh mở.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="hoi-dap">
+  <div class="wrap">
+    <h2>Hỏi đáp</h2>
+    <p class="sub">Những câu nên rõ ràng trước khi bạn xem kết quả.</p>
+    <details><summary>Đây có phải tiền thật, ví thật không?</summary><p>Không. Mọi lệnh là paper trade: dùng giá và nến thật nhưng không có giao dịch thật nào được gửi lên chuỗi.</p></details>
+    <details><summary>Kết quả này có dự đoán được tương lai không?</summary><p>Không. Mỗi phiên chỉ là một mẫu nhỏ, có phiên lãi và có phiên lỗ. Meme coin rất rủi ro, bạn có thể mất toàn bộ số tiền bỏ vào.</p></details>
+    <details><summary>Có bán tín hiệu hay nhóm VIP không?</summary><p>Trang này không bán gì và không kêu gọi chuyển tiền. Hãy cảnh giác với bất kỳ ai nhân danh MR PUMP để thu tiền hoặc xin ví của bạn.</p></details>
+    <details><summary>Dữ liệu có thiên lệch chọn mẫu không?</summary><p>Danh sách trending nên được chụp trước giờ bắt đầu phiên. Nếu một phiên chụp muộn hơn, phiên đó có thiên lệch chọn mẫu và cần được ghi chú rõ.</p></details>
+    <details><summary>Tôi kiểm lại số liệu ở đâu?</summary><p>Toàn bộ code và dữ liệu từng phiên nằm trong repo GitHub của dự án, thư mục <code>data/</code>.</p></details>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong style="color:var(--text)">mrpumpsolana</strong> · MR PUMP Terminal · <a href="https://www.instagram.com/mrpumpsolana/" target="_blank" rel="noopener">Instagram @mrpumpsolana</a></p>
+    <p>Paper trades được giả lập trên giá on-chain thật, không phải giao dịch thật. Không phải lời khuyên tài chính hay khuyến nghị đầu tư. Tiền mã hoá, nhất là meme coin, có rủi ro rất cao và có thể mất toàn bộ vốn. Dữ liệu: GeckoTerminal.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var $ = function(id){return document.getElementById(id)};
+  var fmt = function(n){return (n>=0?"+":"−")+"$"+Math.abs(n).toFixed(2)};
+  var cls = function(n){return n>=0?"pos":"neg"};
+  var label = function(s){
+    var d = s.date.split("-").reverse().slice(0,2).join("/");
+    return d + (s.session==="day" ? " · ngày" : " · đêm");
+  };
+  fetch("results.json",{cache:"no-store"}).then(function(r){return r.json()}).then(function(data){
+    var S = data.sessions || [];
+    if(!S.length){return}
+    var net = S.reduce(function(a,s){return a+s.pnl},0);
+    var up = S.filter(function(s){return s.pnl>0}).length;
+    var trades = S.reduce(function(a,s){return a+s.trades},0);
+    var wins = S.reduce(function(a,s){return a+s.wins},0);
+    $("stats").innerHTML =
+      '<div class="stat"><div class="k">Số phiên</div><div class="v">'+S.length+'</div></div>'+
+      '<div class="stat"><div class="k">Phiên có lãi</div><div class="v">'+up+' / '+S.length+'</div></div>'+
+      '<div class="stat"><div class="k">Tỷ lệ lệnh thắng</div><div class="v">'+(trades?Math.round(wins/trades*100):0)+'%</div></div>'+
+      '<div class="stat"><div class="k">Tổng lãi/lỗ</div><div class="v '+cls(net)+'">'+fmt(net)+'</div></div>';
+    $("rows").innerHTML = S.slice().reverse().map(function(s){
+      return '<tr>'+
+        '<td>'+label(s)+'</td>'+
+        '<td>$'+s.start.toFixed(2)+'</td>'+
+        '<td>$'+s.end.toFixed(2)+'</td>'+
+        '<td class="'+cls(s.pnl)+'">'+fmt(s.pnl)+' <span style="color:var(--mute)">('+(s.pct>=0?"+":"")+s.pct+'%)</span></td>'+
+        '<td>'+s.trades+' ('+s.wins+'/'+s.losses+')</td>'+
+        '<td>'+s.passed+' / '+s.scanned+'</td>'+
+        '<td class="pos">'+(s.best?s.best.sym+' '+fmt(s.best.pnl):"–")+'</td>'+
+        '<td class="neg">'+(s.worst?s.worst.sym+' '+fmt(s.worst.pnl):"–")+'</td>'+
+      '</tr>';
+    }).join("");
+    var r = S[S.length-1].rules;
+    if(r && r.liq){
+      var pc = function(x){return Math.round(x*1000)/10};
+      $("r-filter").textContent = "Thanh khoản ≥ $"+(r.liq/1000)+"k · volume 24h ≥ $"+(r.vol24/1000)+"k · FDV ≤ $"+(r.fdv/1e6)+"M · ≥ "+r.traders+" trader · top 10 ví ≤ "+r.top10+"% · dev ≤ "+r.dev+"% · GT score ≥ "+r.gt+" · ≥ "+r.holders+" holder.";
+      $("r-trade").textContent = "Dừng lỗ "+pc(r.stop)+"% · chốt lời "+pc(r.tp)+"% · trailing "+pc(r.trail)+"% khi lãi ≥ "+pc(r.trail_on)+"% · time stop "+(r.tstop*5)+" phút · phí + trượt giá "+pc(r.slip)+"%/chiều · tối đa "+r.maxpos+" lệnh mở.";
+    }
+  }).catch(function(){
+    $("rows").innerHTML = '<tr><td colspan="8" style="text-align:center;color:var(--mute)">Chưa tải được dữ liệu. Thử tải lại trang.</td></tr>';
+  });
+})();
+</script>
+</body>
+</html>

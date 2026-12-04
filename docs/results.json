@@ -1,0 +1,104 @@
+{
+ "sessions": [
+  {
+   "id": "2026-11-20",
+   "session": "night",
+   "date": "2026-11-20",
+   "window": [
+    "2026-11-20T23:00:00+07:00",
+    "2026-11-21T07:00:00+07:00"
+   ],
+   "start": 150.0,
+   "end": 201.69,
+   "pnl": 51.69,
+   "pct": 34.5,
+   "trades": 24,
+   "wins": 7,
+   "losses": 17,
+   "scanned": 58,
+   "passed": 17,
+   "filtered": 41,
+   "best": {
+    "sym": "Buttcoin",
+    "pnl": 21.91
+   },
+   "worst": {
+    "sym": "ber",
+    "pnl": -6.01
+   },
+   "gross_win": 99.88,
+   "gross_loss": -48.19,
+   "source": "GeckoTerminal public API · Solana · 5m OHLCV",
+   "rules": {
+    "liq": 30000,
+    "vol24": 200000,
+    "fdv": 30000000.0,
+    "traders": 500,
+    "top10": 35,
+    "dev": 10,
+    "gt": 45,
+    "holders": 500,
+    "look": 6,
+    "volx": 2.0,
+    "slip": 0.015,
+    "stop": 0.08,
+    "tp": 0.3,
+    "trail_on": 0.1,
+    "trail": 0.1,
+    "tstop": 6,
+    "tmin": 0.02,
+    "maxpos": 2
+   }
+  },
+  {
+   "id": "2026-11-21_day",
+   "session": "day",
+   "date": "2026-11-21",
+   "window": [
+    "2026-11-21T11:00:00+07:00",
+    "2026-11-21T19:00:00+07:00"
+   ],
+   "start": 150.0,
+   "end": 117.98,
+   "pnl": -32.02,
+   "pct": -21.3,
+   "trades": 25,
+   "wins": 5,
+   "losses": 20,
+   "scanned": 58,
+   "passed": 21,
+   "filtered": 37,
+   "best": {
+    "sym": "Rings",
+    "pnl": 1.33
+   },
+   "worst": {
+    "sym": "NIO",
+    "pnl": -5.63
+   },
+   "gross_win": 2.84,
+   "gross_loss": -34.87,
+   "source": "GeckoTerminal public API · Solana · 5m OHLCV",
+   "rules": {
+    "liq": 30000,
+    "vol24": 200000,
+    "fdv": 30000000.0,
+    "traders": 500,
+    "top10": 35,
+    "dev": 10,
+    "gt": 45,
+    "holders": 500,
+    "look": 6,
+    "volx": 2.0,
+    "slip": 0.015,
+    "stop": 0.08,
+    "tp": 0.3,
+    "trail_on": 0.1,
+    "trail": 0.1,
+    "tstop": 6,
+    "tmin": 0.02,
+    "maxpos": 2
+   }
+  }
+ ]
+}
