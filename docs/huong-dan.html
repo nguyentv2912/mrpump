@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hướng dẫn · mrpumpsolana — đọc video, kiểm số liệu, tự chạy MR PUMP</title>
+<meta name="description" content="Cách đọc video và bảng kết quả MR PUMP, giải thích thuật ngữ, cách kiểm lại số liệu và tự chạy bộ dựng. Đây là paper trade, không phải lời khuyên tài chính.">
+<meta name="theme-color" content="#07090d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307090d'/%3E%3Cpath d='M32 12 48 34H38v18H26V34H16z' fill='%23f5c518'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="./">MR<b>PUMP</b> <span style="color:var(--mute);font-weight:400">/ mrpumpsolana</span></a>
+    <nav>
+      <a href="./#cach-hoat-dong">Cách hoạt động</a>
+      <a href="./#ket-qua">Kết quả</a>
+      <a href="huong-dan.html" style="color:var(--text)">Hướng dẫn</a>
+      <a class="cta" href="https://www.instagram.com/mrpumpsolana/" target="_blank" rel="noopener">Instagram</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="wrap" style="padding-top:56px;padding-bottom:64px">
+  <div class="crumb"><a href="./">Trang chủ</a> / Hướng dẫn</div>
+  <h1 style="font-size:clamp(30px,5vw,46px);max-width:none">Hướng dẫn đọc và kiểm tra <em>MR PUMP</em></h1>
+  <p class="lead">Bốn việc: hiểu video đang cho thấy gì, đọc bảng kết quả, tự kiểm lại số liệu và (nếu muốn) tự chạy bộ dựng. Ngay đầu cần nhớ một điều: <strong>mọi lệnh ở đây là giả lập</strong>.</p>
+
+  <div class="toc">
+    <a href="#doc-video">1. Đọc video</a>
+    <a href="#thuat-ngu">2. Thuật ngữ</a>
+    <a href="#kiem-so">3. Kiểm số liệu</a>
+    <a href="#tu-chay">4. Tự chạy</a>
+    <a href="#tao-vi">5. Tạo ví Solana</a>
+    <a href="#canh-giac">6. Cảnh giác lừa đảo</a>
+  </div>
+
+  <div class="strip" style="margin-top:20px"><strong>Không phải lời khuyên tài chính.</strong> Paper trade dùng giá thật nhưng không gửi lệnh nào lên chuỗi. Meme coin rất rủi ro, bạn có thể mất toàn bộ vốn.</div>
+
+  <section id="doc-video" style="border-top:0;padding-bottom:20px">
+    <h2>1. Đọc video và bảng kết quả</h2>
+    <div class="prose">
+      <p>Mỗi video dài khoảng 29 giây, dựng thành màn hình terminal có sáu agent làm việc, một dòng log chạy từ trên xuống và số dư thay đổi theo từng lệnh.</p>
+      <ul>
+        <li><strong>Thẻ “paper · real prices”</strong> ở góc video nghĩa là lệnh giả lập trên giá thật. Không phải ví thật.</li>
+        <li><strong>SCANNER / RUG CHECK</strong> là bước lọc token. Dòng bị loại luôn ghi lý do (thanh khoản thấp, top 10 ví quá lớn, v.v.).</li>
+        <li><strong>ENTER</strong> là vào lệnh, kèm lý do (ví dụ “breakout +4.7% over 30m high · vol 3.5×”). <strong>EXIT</strong> là thoát lệnh, kèm lãi/lỗ và lý do thoát.</li>
+        <li><strong>Số dư cuối</strong> là vốn giả lập $150 sau khi trừ phí và trượt giá. Phiên lỗ cũng được đăng.</li>
+      </ul>
+      <p>Trên trang chính, bảng <a href="./#ket-qua">Kết quả từng phiên</a> tóm tắt mỗi phiên: vốn đầu, vốn cuối, lãi/lỗ, số lệnh thắng/thua, số token qua lọc, lệnh tốt nhất và tệ nhất. Hai phiên mỗi ngày: đêm 23:00→07:00 và ngày 11:00→19:00 (giờ Việt Nam).</p>
+      <p><strong>Cách đọc đúng:</strong> nhìn cả bảng chứ không nhìn một phiên. Một phiên lãi hay một phiên lỗ chỉ là một mẫu nhỏ và không dự đoán được phiên sau. Tỷ lệ lệnh thắng thấp có thể vẫn lãi nếu lệnh thắng lớn hơn lệnh thua, và ngược lại.</p>
+    </div>
+  </section>
+
+  <section id="thuat-ngu" style="padding-top:20px">
+    <h2>2. Thuật ngữ</h2>
+    <p class="sub">Các từ hay gặp trong video và log.</p>
+    <dl class="gloss">
+      <dt>Paper trade</dt><dd>Giao dịch giả lập trên giá thật. Không có tiền thật và không có giao dịch nào trên chuỗi.</dd>
+      <dt>Nến 5 phút</dt><dd>Một cây nến gom giá mở, cao, thấp, đóng và volume trong 5 phút. Bộ mô phỏng chỉ dùng nến thật lấy từ GeckoTerminal.</dd>
+      <dt>Breakout</dt><dd>Giá đóng cửa nến vượt đỉnh của 30 phút trước đó, kèm volume gấp ít nhất 2 lần mức trung bình 1 giờ.</dd>
+      <dt>Stop (dừng lỗ)</dt><dd>Tự thoát khi lỗ 8% so với giá vào.</dd>
+      <dt>Take profit (chốt lời)</dt><dd>Tự thoát khi lãi 30%.</dd>
+      <dt>Trailing</dt><dd>Khi lãi từ 10% trở lên, lệnh thoát nếu giá rút xuống 10% so với đỉnh vừa đạt.</dd>
+      <dt>Time stop</dt><dd>Thoát nếu lệnh chưa đi đến đâu sau 30 phút. Mọi lệnh còn mở bị đóng lúc hết phiên.</dd>
+      <dt>Slippage (trượt giá)</dt><dd>Chênh lệch giữa giá kỳ vọng và giá khớp. Mô phỏng tính phí + trượt 1,5% mỗi chiều.</dd>
+      <dt>Rug check</dt><dd>Kiểm tra dấu hiệu rủi ro của token: mint/freeze authority, honeypot, top 10 ví, % dev, số holder, GT score.</dd>
+      <dt>Thanh khoản / FDV</dt><dd>Thanh khoản là lượng tiền trong pool để mua bán. FDV là vốn hoá nếu tính hết nguồn cung của token.</dd>
+    </dl>
+  </section>
+
+  <section id="kiem-so" style="padding-top:20px">
+    <h2>3. Tự kiểm lại số liệu</h2>
+    <div class="prose">
+      <p>Mọi con số trong bảng đều có nguồn trong repo GitHub của dự án.</p>
+      <ol>
+        <li>Mở thư mục <code>data/&lt;ngày&gt;/</code> trong repo. Mỗi phiên có thư mục riêng, phiên ban ngày có thêm đuôi <code>_day</code>.</li>
+        <li><code>night.json</code> chứa kết quả phiên: vốn đầu/cuối, từng lệnh (giá vào, giá ra, lãi/lỗ, lý do), danh sách token đã quét và lý do bị loại, cùng bộ quy tắc đã dùng.</li>
+        <li><code>candles.json</code> là nến 5 phút thật dùng để mô phỏng, còn <code>trending.json</code> và <code>tokens.json</code> là danh sách trending và kết quả rug-check đã chụp.</li>
+        <li>Đối chiếu một lệnh bất kỳ: lấy mã pool của token, mở nến cùng khung giờ trên GeckoTerminal và so với giá vào/ra trong file.</li>
+      </ol>
+      <p><strong>Lưu ý thiên lệch chọn mẫu:</strong> danh sách trending nên được chụp trước giờ bắt đầu phiên. Phiên nào chụp muộn hơn (ví dụ chạy sau khi đêm đã qua) có thể đẹp hơn thực tế, và README của repo ghi rõ điều này.</p>
+    </div>
+  </section>
+
+  <section id="tu-chay" style="padding-top:20px">
+    <h2>4. Tự chạy bộ dựng</h2>
+    <div class="prose">
+      <p>Cần Python 3 với <code>numpy</code>, <code>scipy</code>, <code>Pillow</code> và <code>ffmpeg</code>. Các API đều công khai, không cần key (giới hạn khoảng 30 lệnh gọi mỗi phút).</p>
+<pre class="code"># chụp danh sách trending khoảng 10 phút trước giờ bắt đầu phiên
+python3 fetch.py scan            # phiên đêm
+python3 fetch.py scan --session day
+
+# sau khi phiên kết thúc: lấy nến + mô phỏng + dựng video + caption
+python3 run.py                   # phiên đêm
+python3 run.py --session day
+
+# chạy lại một ngày đã lưu, không tải lại dữ liệu
+python3 run.py --date 2026-11-20 --skip-fetch --start 200</pre>
+      <p>Video xuất ra thư mục <code>output/</code>. Sau mỗi phiên mới, chạy <code>python3 build_site.py</code> để làm mới bảng kết quả của trang này, rồi commit thư mục <code>docs/</code> và <code>data/</code>.</p>
+      <p>Đừng chỉnh tham số để làm đẹp số của một phiên. Tham số cố định mới cho phép so sánh các phiên với nhau.</p>
+    </div>
+  </section>
+
+  <section id="tao-vi" style="padding-top:20px">
+    <h2>5. Tạo ví Solana</h2>
+    <div class="prose">
+      <p>Muốn theo dõi hay thử nghiệm trên Solana, bạn cần một ví. Ví chỉ là công cụ giữ khoá của bạn và <strong>MR PUMP không giữ tiền hay khoá của ai</strong>.</p>
+      <ol>
+        <li>Cài một ví Solana từ <strong>trang chính thức</strong> của nhà phát hành (ví dụ Phantom hoặc Solflare). Gõ tay địa chỉ trang, không bấm link từ tin nhắn lạ hay quảng cáo.</li>
+        <li>Chọn <strong>Tạo ví mới</strong>. Ví sẽ hiện một <strong>cụm từ khôi phục (seed phrase)</strong> gồm 12 hoặc 24 từ.</li>
+        <li><strong>Ghi cụm từ này ra giấy và cất offline.</strong> Không chụp màn hình, không lưu trong ghi chú hay đám mây, không gửi cho bất kỳ ai, kể cả người xưng là MR PUMP.</li>
+        <li>Đặt mật khẩu cho ví. Địa chỉ ví (dãy 32–44 ký tự) nằm trên màn hình chính của ví, đây là thông tin công khai, giống số tài khoản để nhận tiền.</li>
+      </ol>
+      <div class="warn"><strong style="color:var(--text)">Ai có seed phrase hoặc private key là lấy được toàn bộ tiền trong ví.</strong> Không bao giờ nhập chúng vào bất kỳ trang web hay form nào, kể cả trang này.</div>
+      <p>Nếu muốn để lại địa chỉ ví công khai của mình cho dự án, dùng <a href="gui-dia-chi-vi.html">trang gửi địa chỉ ví</a>. Việc này không bắt buộc và không cần thiết để xem kết quả.</p>
+    </div>
+  </section>
+
+  <section id="canh-giac" style="padding-top:20px">
+    <h2>6. Cảnh giác lừa đảo</h2>
+    <div class="prose">
+      <p>Nhiều người dùng tên các dự án crypto để lừa tiền. Trang này không bán gì, không có nhóm VIP và không nhận tiền của ai.</p>
+      <div class="warn">
+        <ul style="margin:0;padding-left:18px">
+          <li>Ai nhắn riêng nhân danh MR PUMP để xin chuyển tiền, xin ví hoặc cụm từ khôi phục (seed phrase) đều là lừa đảo.</li>
+          <li>Hứa tỷ lệ thắng cao, “x10–x100”, “rủi ro thấp” hay “không thể lỗ” là dấu hiệu đỏ.</li>
+          <li>Đừng kết nối ví với trang lạ và đừng ký giao dịch bạn không hiểu.</li>
+          <li>Kênh chính thức duy nhất là Instagram <a href="https://www.instagram.com/mrpumpsolana/" target="_blank" rel="noopener">@mrpumpsolana</a> và trang này.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="actions" style="margin-top:8px">
+    <a class="btn primary" href="./#ket-qua">Xem kết quả từng phiên</a>
+    <a class="btn" href="./">Về trang chủ</a>
+  </div>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong style="color:var(--text)">mrpumpsolana</strong> · MR PUMP Terminal · <a href="https://www.instagram.com/mrpumpsolana/" target="_blank" rel="noopener">Instagram @mrpumpsolana</a></p>
+    <p>Paper trades được giả lập trên giá on-chain thật, không phải giao dịch thật. Không phải lời khuyên tài chính hay khuyến nghị đầu tư. Tiền mã hoá, nhất là meme coin, có rủi ro rất cao và có thể mất toàn bộ vốn. Dữ liệu: GeckoTerminal.</p>
+  </div>
+</footer>
+</body>
+</html>
