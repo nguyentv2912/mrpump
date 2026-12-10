@@ -1,0 +1,41 @@
+name: App Pump isolated MP4
+run-name: pump-${{ inputs.request_id }}
+on:
+  workflow_dispatch:
+    inputs:
+      request_id:
+        required: true
+        type: string
+      config:
+        required: true
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: pump-${{ inputs.request_id }}
+  cancel-in-progress: false
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install FFmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg fonts-dejavu-core
+      - name: Install render dependencies
+        run: pip install numpy pillow
+      - name: Render and verify DEMO MP4
+        env:
+          PUMP_CONFIG: ${{ inputs.config }}
+        run: python3 pump-studio/render.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pump-${{ inputs.request_id }}
+          path: |
+            pump-output/app-pump-demo.mp4
+            pump-output/verification.json
+          retention-days: 7
+          if-no-files-found: error
